@@ -1,0 +1,264 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#17131a">
+<title>Anime Grandmaster — GC Championship</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@500;600;700;800&display=swap');
+:root{
+ --ink:#f4eee5;--muted:#b9ad9f;--bg:#17131a;--panel:#211b22;--panel2:#29212a;
+ --brown:#4a342e;--cocoa:#765747;--gold:#d8b77a;--cream:#f1e5d2;
+ --blue:#79c9ed;--blue2:#b1e8ff;--line:rgba(226,202,164,.18);
+ --good:#9ed6b2;--bad:#ed9d9d;--shadow:0 22px 70px rgba(0,0,0,.38);
+}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;min-height:100vh;color:var(--ink);font-family:'DM Sans',sans-serif;background:
+ radial-gradient(ellipse at 12% 8%,rgba(121,201,237,.13),transparent 32%),
+ radial-gradient(ellipse at 88% 18%,rgba(216,183,122,.12),transparent 28%),
+ radial-gradient(ellipse at 50% 100%,rgba(118,87,71,.2),transparent 40%),var(--bg);
+}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.12;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.25'/%3E%3C/svg%3E")}
+a{color:var(--blue2)}button,input{font:inherit}
+.shell{width:min(1120px,calc(100% - 32px));margin:auto;padding:24px 0 70px}
+.topbar{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:54px}
+.brand{display:flex;align-items:center;gap:12px;letter-spacing:.16em;text-transform:uppercase;font:500 11px 'DM Mono',monospace;color:var(--muted)}
+.seal{width:38px;height:38px;border:1px solid var(--gold);border-radius:50%;display:grid;place-items:center;color:var(--gold);font:18px 'Playfair Display';box-shadow:0 0 22px #d8b77a20}
+.pill{border:1px solid var(--line);border-radius:99px;padding:8px 12px;color:var(--muted);font:10px 'DM Mono';letter-spacing:.1em}
+.hero{text-align:center;max-width:850px;margin:0 auto 34px}
+.eyebrow{font:11px 'DM Mono';letter-spacing:.28em;color:var(--blue);text-transform:uppercase}
+h1{font:clamp(42px,8vw,82px)/.98 'Playfair Display',serif;letter-spacing:-.045em;margin:18px 0 16px}
+h1 em{font-style:normal;color:var(--gold)}
+.subtitle{color:var(--muted);font-size:15px;line-height:1.8;max-width:610px;margin:0 auto}
+.hero-rule{width:110px;height:1px;background:linear-gradient(90deg,transparent,var(--gold),transparent);margin:28px auto}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;max-width:620px;margin:0 auto}
+.stat{padding:14px;border:1px solid var(--line);background:#211b2288;border-radius:14px}
+.stat strong{display:block;font:25px 'Playfair Display';color:var(--gold)}
+.stat span{font:9px 'DM Mono';letter-spacing:.16em;color:var(--muted);text-transform:uppercase}
+.layout{display:grid;grid-template-columns:1.15fr .85fr;gap:18px;align-items:start}
+.card{background:linear-gradient(145deg,#29212aeF,#1d181fF2);border:1px solid var(--line);border-radius:20px;box-shadow:var(--shadow);overflow:hidden}
+.card-head{padding:20px 22px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;gap:10px}
+.kicker{font:10px 'DM Mono';letter-spacing:.18em;text-transform:uppercase;color:var(--gold)}
+.card-title{font:24px 'Playfair Display';margin:5px 0 0}
+.card-body{padding:22px}
+.intro-art{height:150px;border-radius:14px;overflow:hidden;position:relative;margin-bottom:20px;background:
+ linear-gradient(110deg,rgba(23,19,26,.2),rgba(23,19,26,.88)),
+ radial-gradient(circle at 78% 28%,#79c9ed55,transparent 25%),
+ linear-gradient(135deg,#5a4035,#211b29 55%,#244256)}
+.intro-art:before{content:"夜";position:absolute;right:30px;top:-24px;font:150px 'Playfair Display';color:#f1e5d215}
+.intro-art:after{content:"THE GRANDMASTER'S ARCHIVE";position:absolute;left:20px;bottom:18px;font:10px 'DM Mono';letter-spacing:.22em;color:#f1e5d2aa}
+.form-label{display:block;font:10px 'DM Mono';letter-spacing:.16em;text-transform:uppercase;color:var(--muted);margin:16px 0 8px}
+input[type=text]{width:100%;padding:15px 16px;border-radius:11px;border:1px solid #d8b77a55;background:#17131a;color:var(--ink);outline:none}
+input:focus{border-color:var(--blue);box-shadow:0 0 0 3px #79c9ed20}
+.btn{border:0;border-radius:11px;padding:14px 18px;font-weight:800;cursor:pointer;transition:.2s}
+.btn-primary{width:100%;margin-top:16px;color:#17131a;background:linear-gradient(100deg,var(--gold),#f0d7a6 55%,var(--blue));box-shadow:0 8px 28px #79c9ed18}
+.btn:hover{transform:translateY(-2px);filter:brightness(1.06)}
+.btn:disabled{opacity:.45;cursor:not-allowed;transform:none}
+.note{font-size:12px;line-height:1.7;color:var(--muted);margin:14px 0 0}
+.note b{color:var(--cream)}
+.rules{display:grid;gap:13px}
+.rule{display:flex;gap:12px;align-items:flex-start}
+.rule-icon{width:30px;height:30px;flex:none;border:1px solid var(--line);border-radius:9px;display:grid;place-items:center;color:var(--blue)}
+.rule strong{display:block;font-size:13px;margin-bottom:3px}
+.rule small{color:var(--muted);line-height:1.5}
+.section-title{font:22px 'Playfair Display';margin:0}
+.leader-list{display:grid;gap:8px}
+.leader{display:grid;grid-template-columns:36px 1fr auto;align-items:center;gap:10px;padding:11px 12px;border:1px solid #ffffff0d;border-radius:12px;background:#ffffff05}
+.rank{font:17px 'Playfair Display';color:var(--gold);text-align:center}
+.leader:nth-child(2) .rank{color:#c9d4dc}.leader:nth-child(3) .rank{color:#c58b68}
+.player{font-weight:700;font-size:13px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.score{font:12px 'DM Mono';color:var(--blue2)}
+.empty{padding:28px 12px;text-align:center;color:var(--muted);font-size:12px;border:1px dashed var(--line);border-radius:12px;line-height:1.7}
+.live{display:flex;align-items:center;gap:6px;color:var(--good);font:9px 'DM Mono';letter-spacing:.13em}
+.dot{width:6px;height:6px;border-radius:50%;background:var(--good);box-shadow:0 0 10px var(--good)}
+.footer{text-align:center;color:#82776f;font:9px 'DM Mono';letter-spacing:.16em;margin-top:38px}
+.hidden{display:none!important}
+.quiz-wrap{max-width:790px;margin:0 auto}
+.quiz-top{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:14px}
+.progress{height:5px;background:#ffffff12;border-radius:99px;overflow:hidden;margin-bottom:22px}
+.progress>div{height:100%;width:0;background:linear-gradient(90deg,var(--gold),var(--blue));transition:width .3s}
+.q-meta{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.tag{font:9px 'DM Mono';letter-spacing:.12em;text-transform:uppercase;color:var(--blue);border:1px solid #79c9ed44;border-radius:99px;padding:6px 9px}
+.question{font:clamp(23px,4vw,34px)/1.25 'Playfair Display';margin:18px 0 22px}
+.options{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.option{text-align:left;padding:15px;border:1px solid var(--line);border-radius:12px;background:#ffffff05;color:var(--ink);cursor:pointer;min-height:60px;transition:.16s}
+.option:hover{border-color:#79c9ed88;background:#79c9ed0b}
+.option.selected{border-color:var(--blue);background:#79c9ed18;box-shadow:inset 0 0 0 1px #79c9ed55}
+.option .letter{font:10px 'DM Mono';color:var(--gold);margin-right:10px}
+.quiz-actions{display:flex;justify-content:space-between;align-items:center;margin-top:22px;gap:12px}
+.btn-secondary{background:#ffffff0b;border:1px solid var(--line);color:var(--ink)}
+.result-score{font:clamp(54px,10vw,82px) 'Playfair Display';color:var(--gold);text-align:center;margin:12px 0}
+.result-sub{text-align:center;color:var(--muted);line-height:1.7}
+.result-medal{text-align:center;font-size:38px;margin-top:10px}
+.toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);padding:12px 16px;border:1px solid var(--line);border-radius:12px;background:#211b22;color:var(--ink);font-size:12px;box-shadow:var(--shadow);z-index:10;max-width:calc(100% - 30px)}
+@media(max-width:760px){.layout{grid-template-columns:1fr}.topbar{margin-bottom:38px}.options{grid-template-columns:1fr}.card-body{padding:18px}.stats{gap:7px}.stat{padding:11px 6px}.stat strong{font-size:22px}.pill{font-size:8px}}
+</style>
+</head>
+<body>
+<div class="shell">
+<header class="topbar">
+ <div class="brand"><div class="seal">A</div><span>THE ANIME SOCIETY<br><small style="color:#82776f">GC EDITION · EST. 2026</small></span></div>
+ <div class="pill">VOL. 01 &nbsp; / &nbsp; THE GRAND TRIAL</div>
+</header>
+
+<section id="home">
+ <div class="hero">
+  <div class="eyebrow">✦ a test of memory, lore & instinct ✦</div>
+  <h1>ANIME <em>GRANDMASTER</em></h1>
+  <p class="subtitle">Twenty questions. Four stages of difficulty. One shot to prove your place in the archive. The title is waiting — are you worthy of it?</p>
+  <div class="hero-rule"></div>
+  <div class="stats">
+   <div class="stat"><strong>20</strong><span>Questions</span></div>
+   <div class="stat"><strong>100</strong><span>Max points</span></div>
+   <div class="stat"><strong>01</strong><span>Single attempt</span></div>
+  </div>
+ </div>
+ <div class="layout">
+  <article class="card">
+   <div class="card-head"><div><div class="kicker">✦ Enter the archive</div><div class="card-title">Claim your player name</div></div><span class="tag">OPEN ENTRY</span></div>
+   <div class="card-body">
+    <div class="intro-art"></div>
+    <label class="form-label" for="username">Your exact GC username</label>
+    <input id="username" type="text" maxlength="24" placeholder="e.g. Piko" autocomplete="off">
+    <button class="btn btn-primary" id="startBtn">ENTER THE CHALLENGE&nbsp; ↗</button>
+    <p class="note">One attempt per GC username. Use the same spelling as your group chat name. Your score will appear on the shared leaderboard after submission.</p>
+    <p class="note" id="connectionNote">Checking leaderboard connection…</p>
+   </div>
+  </article>
+  <aside class="card">
+   <div class="card-head"><div><div class="kicker">✦ The code</div><div class="card-title">Before you begin</div></div><span class="tag">READ FIRST</span></div>
+   <div class="card-body rules">
+    <div class="rule"><div class="rule-icon">Ⅰ</div><div><strong>One life, one run.</strong><small>Only your first submitted attempt counts. No resets or second tries.</small></div></div>
+    <div class="rule"><div class="rule-icon">Ⅱ</div><div><strong>20 questions · 5 points each.</strong><small>Questions move from familiar classics to deep-cut anime lore.</small></div></div>
+    <div class="rule"><div class="rule-icon">Ⅲ</div><div><strong>No speed advantage.</strong><small>Accuracy decides the ranking. Take your time and trust your knowledge.</small></div></div>
+    <div class="rule"><div class="rule-icon">Ⅳ</div><div><strong>Respect the leaderboard.</strong><small>Use one consistent GC username so the results stay fair and readable.</small></div></div>
+   </div>
+  </aside>
+ </div>
+ <div class="card" style="margin-top:18px">
+  <div class="card-head"><div><div class="kicker">✦ The hall of fame</div><div class="card-title">Live leaderboard</div></div><div class="live"><span class="dot"></span> LIVE</div></div>
+  <div class="card-body"><div id="leaderboard" class="leader-list"><div class="empty">The leaderboard is waiting for its first challenger.<br>Will your name be the first in the archive?</div></div><p class="note" id="leaderCount">0 challengers recorded</p></div>
+ </div>
+</section>
+
+<section id="quiz" class="hidden quiz-wrap">
+ <div class="card">
+  <div class="card-head"><div><div class="kicker">✦ The grand trial</div><div class="card-title" id="roundTitle">ROUND I · THE GATEWAY</div></div><span class="tag" id="qCounter">01 / 20</span></div>
+  <div class="card-body">
+   <div class="quiz-top"><div class="q-meta"><span class="tag" id="difficulty">WARM-UP</span><span class="tag">5 POINTS</span></div><span class="pill" id="answered">0 answered</span></div>
+   <div class="progress"><div id="progressFill"></div></div>
+   <div class="question" id="questionText"></div>
+   <div class="options" id="options"></div>
+   <div class="quiz-actions"><button class="btn btn-secondary" id="prevBtn">← Previous</button><button class="btn btn-primary" id="nextBtn" style="width:auto;min-width:145px;margin:0">Next question →</button></div>
+   <p class="note" style="text-align:center">Your answers stay on this device until you submit. You cannot change them after final submission.</p>
+  </div>
+ </div>
+</section>
+
+<section id="result" class="hidden quiz-wrap">
+ <div class="card">
+  <div class="card-head"><div><div class="kicker">✦ Trial complete</div><div class="card-title">Your result has been sealed</div></div><span class="tag">ARCHIVE ENTRY</span></div>
+  <div class="card-body">
+   <div class="result-medal" id="resultMedal">✦</div>
+   <div class="result-score" id="resultScore">— / 100</div>
+   <div class="result-sub" id="resultText"></div>
+   <div class="hero-rule"></div>
+   <p class="note" style="text-align:center">Your result is now part of the shared hall of fame. Refresh the home page to see the latest standings.</p>
+   <button class="btn btn-primary" id="homeBtn">VIEW THE HALL OF FAME ↗</button>
+  </div>
+ </div>
+</section>
+<div class="footer">DESIGNED FOR THE GC · MAY THE BEST OTAKU RISE · ✦</div>
+</div>
+<div id="toast" class="toast hidden"></div>
+<script>
+/* Add your Supabase Project URL and anon key after following README.md. */
+const SUPABASE_URL = "";
+const SUPABASE_ANON_KEY = "";
+
+const questions = [
+ {level:"WARM-UP",round:"ROUND I · THE GATEWAY",q:"In Death Note, what is the name of the Shinigami who drops the notebook into the human world?",o:["Rem","Ryuk","Sidoh","Gelus"],a:1},
+ {level:"WARM-UP",round:"ROUND I · THE GATEWAY",q:"What is the name of the island where the Straw Hats first meet the mysterious Baroque Works agent Miss All Sunday?",o:["Drum Island","Alabasta","Whiskey Peak","Little Garden"],a:2},
+ {level:"WARM-UP",round:"ROUND I · THE GATEWAY",q:"In Attack on Titan, which regiment is responsible for exploring territory beyond the Walls?",o:["Military Police","Garrison","Scout Regiment","Training Corps"],a:2},
+ {level:"WARM-UP",round:"ROUND I · THE GATEWAY",q:"Which Fullmetal Alchemist character is known as the Flame Alchemist?",o:["Alex Louis Armstrong","Roy Mustang","Maes Hughes","Scar"],a:1},
+ {level:"WARM-UP",round:"ROUND I · THE GATEWAY",q:"In Naruto, what is the name of the forbidden technique used by the First Hokage to create a living forest?",o:["Flying Raijin","Shadow Clone Jutsu","Wood Release","Reaper Death Seal"],a:2},
+ {level:"OTAKU ZONE",round:"ROUND II · THE INNER CIRCLE",q:"In Hunter × Hunter, what is the name of the game Gon and Killua enter to find clues about Ging?",o:["Heaven's Arena","Greed Island","Yorknew","Dark Continent"],a:1},
+ {level:"OTAKU ZONE",round:"ROUND II · THE INNER CIRCLE",q:"In Code Geass, what is the name of Lelouch's alter ego?",o:["Zero","V.V.","Charles","Schneizel"],a:0},
+ {level:"OTAKU ZONE",round:"ROUND II · THE INNER CIRCLE",q:"In Steins;Gate, what term does Okabe use for the organisation he believes is watching him?",o:["The Rounders","The Committee of 300","SERN","The Organization"],a:3},
+ {level:"OTAKU ZONE",round:"ROUND II · THE INNER CIRCLE",q:"In Monster, what is the name of the young boy whose life Dr. Tenma saves?",o:["Dieter","Johan Liebert","Karl Neumann","Roberto"],a:1},
+ {level:"OTAKU ZONE",round:"ROUND II · THE INNER CIRCLE",q:"In Jujutsu Kaisen, what is the name of the innate technique used by Megumi Fushiguro?",o:["Cursed Speech","Ten Shadows Technique","Projection Sorcery","Ratio Technique"],a:1},
+ {level:"DEEP CUT",round:"ROUND III · THE HIDDEN SHELF",q:"In 86—Eighty Six, what is the name given to the autonomous combat machines used by the Giadian Empire?",o:["Legion","Reginleif","Juggernaut","Morpheus"],a:0},
+ {level:"DEEP CUT",round:"ROUND III · THE HIDDEN SHELF",q:"In The Tatami Galaxy, what university club does the protagonist repeatedly join in his alternate timelines?",o:["Film Club","Tennis Club","Softball Circle","Go Club"],a:2},
+ {level:"DEEP CUT",round:"ROUND III · THE HIDDEN SHELF",q:"In Odd Taxi, what is the profession of Hiroshi Odokawa?",o:["Detective","Taxi driver","Radio host","Doctor"],a:1},
+ {level:"DEEP CUT",round:"ROUND III · THE HIDDEN SHELF",q:"In Heavenly Delusion (Tengoku Daimakyo), what is the name of the walled facility where the children live?",o:["The Academy","The Garden","The Nest","The Ark"],a:1},
+ {level:"DEEP CUT",round:"ROUND III · THE HIDDEN SHELF",q:"In Summertime Rendering, what is the name of the island where the story takes place?",o:["Kijima Island","Hitogashima","Aogashima","Enoshima"],a:1},
+ {level:"NIGHTMARE",round:"ROUND IV · THE SEALED ARCHIVE",q:"In Serial Experiments Lain, what is the name of the global computer network central to the story?",o:["The Grid","The Wired","The Nexus","The Layer"],a:1},
+ {level:"NIGHTMARE",round:"ROUND IV · THE SEALED ARCHIVE",q:"In Ergo Proxy, what is the name of the domed city where the story begins?",o:["Mosk","Romdo","Halos","Karakas"],a:1},
+ {level:"NIGHTMARE",round:"ROUND IV · THE SEALED ARCHIVE",q:"In Baccano!, which year does the main story's transcontinental train journey take place?",o:["1927","1930","1931","1932"],a:2},
+ {level:"NIGHTMARE",round:"ROUND IV · THE SEALED ARCHIVE",q:"In Mushishi, what is the name given to the mysterious lifeforms that Ginko studies?",o:["Yokai","Mushi","Kami","Yurei"],a:1},
+ {level:"NIGHTMARE",round:"ROUND IV · THE SEALED ARCHIVE",q:"In The Garden of Sinners (Kara no Kyoukai), what is the name of the protagonist who possesses the Mystic Eyes of Death Perception?",o:["Touko Aozaki","Mikiya Kokutou","Shiki Ryougi","Azaka Kokutou"],a:2}
+];
+
+let current=0, answers=Array(questions.length).fill(null), player="";
+const $=id=>document.getElementById(id);
+function toast(msg){$("toast").textContent=msg;$("toast").classList.remove("hidden");setTimeout(()=>$("toast").classList.add("hidden"),3200)}
+function configured(){return SUPABASE_URL.startsWith("https://")&&SUPABASE_ANON_KEY.length>20}
+function headers(){return {"apikey":SUPABASE_ANON_KEY,"Content-Type":"application/json"}}
+async function api(path,options={}){const r=await fetch(SUPABASE_URL+"/rest/v1/"+path,{...options,headers:{...headers(),...(options.headers||{})}});const t=await r.text();let data;try{data=JSON.parse(t)}catch{data=t}if(!r.ok)throw new Error(data?.message||data?.hint||"Connection error");return data}
+async function loadLeaderboard(){
+ const board=$("leaderboard");
+ if(!configured()){board.innerHTML='<div class="empty">Connect Supabase to activate the shared live leaderboard.<br><span style="color:#d8b77a">Setup guide: README.md</span></div>';$("leaderCount").textContent="Leaderboard setup required";$("connectionNote").textContent="Demo preview — connect Supabase to share scores across the GC.";return}
+ try{
+  const rows=await api("scores?select=username,score,submitted_at&order=score.desc,submitted_at.asc&limit=100");
+  if(!rows.length)board.innerHTML='<div class="empty">The leaderboard is waiting for its first challenger.<br>Will your name be the first in the archive?</div>';
+  else board.innerHTML=rows.map((r,i)=>`<div class="leader"><div class="rank">${["Ⅰ","Ⅱ","Ⅲ"][i]||String(i+1).padStart(2,"0")}</div><div class="player">${escapeHtml(r.username)}</div><div class="score">${r.score}/100</div></div>`).join("");
+  $("leaderCount").textContent=rows.length+" challenger"+(rows.length===1?"":"s")+" recorded";
+  $("connectionNote").textContent="Shared leaderboard connected · updates automatically.";
+ }catch(e){$("connectionNote").textContent="Leaderboard connection issue: "+e.message}
+}
+function escapeHtml(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+function show(section){["home","quiz","result"].forEach(x=>$(x).classList.toggle("hidden",x!==section));window.scrollTo({top:0,behavior:"smooth"})}
+async function start(){
+ player=$("username").value.trim().replace(/\s+/g," ");
+ if(player.length<2||player.length>24){toast("Enter a GC username between 2 and 24 characters.");return}
+ if(!configured()){toast("The game needs its shared leaderboard setup first. Follow README.md.");return}
+ try{
+  const existing=await api("scores?select=username&username=ilike."+encodeURIComponent(player)+"&limit=1");
+  if(existing.length){toast("This GC username has already submitted an attempt.");return}
+  current=0;answers=Array(20).fill(null);renderQuestion();show("quiz");
+ }catch(e){toast("Could not check your entry: "+e.message)}
+}
+function renderQuestion(){
+ const q=questions[current];$("roundTitle").textContent=q.round;$("qCounter").textContent=String(current+1).padStart(2,"0")+" / 20";
+ $("difficulty").textContent=q.level;$("questionText").textContent=q.q;
+ $("progressFill").style.width=((current+1)/20*100)+"%";
+ $("answered").textContent=answers.filter(x=>x!==null).length+" answered";
+ $("options").innerHTML=q.o.map((o,i)=>`<button class="option ${answers[current]===i?"selected":""}" data-i="${i}"><span class="letter">${["A","B","C","D"][i]}</span>${escapeHtml(o)}</button>`).join("");
+ document.querySelectorAll(".option").forEach(b=>b.addEventListener("click",()=>{answers[current]=Number(b.dataset.i);renderQuestion()}));
+ $("prevBtn").disabled=current===0;$("prevBtn").style.opacity=current===0?".35":"1";
+ $("nextBtn").textContent=current===19?"SEAL MY ANSWERS ↗":"Next question →";
+}
+async function submit(){
+ const unanswered=answers.filter(x=>x===null).length;
+ if(unanswered){toast("You still have "+unanswered+" unanswered question(s).");return}
+ $("nextBtn").disabled=true;
+ try{
+  const result=await api("rpc/submit_attempt",{method:"POST",body:JSON.stringify({p_username:player,p_answers:answers})});
+  const row=Array.isArray(result)?result[0]:result;
+  $("resultScore").textContent=row.score+" / 100";
+  const medal=row.score>=90?"👑":row.score>=75?"🏆":row.score>=50?"✦":"☾";
+  $("resultMedal").textContent=medal;
+  $("resultText").innerHTML=`<strong style="color:var(--cream)">${escapeHtml(player)}</strong>, your score has been recorded.<br>${row.correct_count} out of 20 correct · ${row.score>=90?"ANIME GRANDMASTER":row.score>=75?"ELITE OTAKU":row.score>=50?"ANIME PRODIGY":"ARCHIVE INITIATE"}`;
+  show("result");await loadLeaderboard();
+ }catch(e){toast(e.message.includes("already")?"This username has already submitted an attempt.": "Submission failed: "+e.message);$("nextBtn").disabled=false}
+}
+$("startBtn").addEventListener("click",start);
+$("username").addEventListener("keydown",e=>{if(e.key==="Enter")start()});
+$("prevBtn").addEventListener("click",()=>{if(current>0){current--;renderQuestion()}});
+$("nextBtn").addEventListener("click",()=>{if(current<19){current++;renderQuestion()}else submit()});
+$("homeBtn").addEventListener("click",()=>{show("home");loadLeaderboard()});
+loadLeaderboard();if(configured())setInterval(loadLeaderboard,12000);
+</script>
+</body>
+</html>
