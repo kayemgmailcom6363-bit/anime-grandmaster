@@ -28,8 +28,8 @@ The SQL creates the leaderboard table and a database function. The function chec
 3. Copy the **anon / publishable key**. Never use a `service_role` or secret key in a public website.
 4. Open `index.html` and find:
    ```js
-   const SUPABASE_URL = "";
-   const SUPABASE_ANON_KEY = ""; // paste your sb_publishable_... key here
+   const SUPABASE_URL = "https://bjongtttvwkdlpucssmq.supabase.co";
+   const SUPABASE_ANON_KEY = "sb_publishable_JAUFk8Ips7LdaC9v7FQgwQ_GUpdLTgF"; // paste your sb_publishable_... key here
    ```
 5. Paste your Project URL and anon/publishable key between the quotes. Save the file.
 
